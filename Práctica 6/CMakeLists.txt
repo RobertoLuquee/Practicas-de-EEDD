@@ -16,4 +16,6 @@ add_executable(Practica6 main.cpp Especie.cpp
         CajaNido.cpp
         CajaNido.h
         UTM.cpp
-        UTM.h)
+        UTM.h
+        MallaRegular.h
+        Casilla.h)
