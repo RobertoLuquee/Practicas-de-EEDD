@@ -83,5 +83,7 @@ public:
     UTM getCoord() const {
         return coordenadas;
     }
+    double getX() const { return coordenadas.getX(); }
+    double getY() const { return coordenadas.getY(); }
 };
 #endif //PRACTICA3_ARBOL_H

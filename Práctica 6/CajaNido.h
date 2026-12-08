@@ -34,6 +34,9 @@ public:
     UTM getCoord() const { return coord; } // nombre que usa el main de la profesora
 
     bool estaEnArbol() const;
+
+    double getX() const { return coord.getX(); }
+    double getY() const { return coord.getY(); }
 };
 
 
