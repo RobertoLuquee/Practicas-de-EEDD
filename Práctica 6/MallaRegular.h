@@ -105,6 +105,37 @@ radio) {
         }
     return masCercano; //nullptr si no había ninguno en el radio
 }
+template<typename T>
+T MallaRegular<T>::buscar(float x, float y) {
+    return buscarMasCercana(x, y, 0.5);
+}
 
+template<typename T>
+T *MallaRegular<T>::buscar(float x, float y, const T &dato) {
+    Casilla<T> *c = obtenerCasilla(x, y);
+    return c->buscar(dato);
+}
+
+template<typename T>
+unsigned MallaRegular<T>::maxElementosPorCelda() {
+    unsigned max = 0;
+    for (int i = 0; i < nDiv; i++) {
+        for (int j = 0; j < nDiv; j++) {
+            if (mr[i][j].puntos.size() > max)
+                max = mr[i][j].puntos.size();
+        }
+    }
+    return max;
+}
+template<typename T>
+float MallaRegular<T>::promedioElementosPorCelda() {
+    unsigned total = 0;
+    for (int i = 0; i < nDiv; i++) {
+        for (int j = 0; j < nDiv; j++) {
+            total += mr[i][j].puntos.size();
+        }
+    }
+    return (float) total / (nDiv * nDiv);
+}
 
 #endif //PRACTICA6_MALLAREGULAR_H
