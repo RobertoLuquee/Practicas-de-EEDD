@@ -3,6 +3,7 @@
 //
 
 #include "ControlParques.h"
+#include "MallaRegular.h"
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -117,6 +118,8 @@ ControlParques::ControlParques(const std::string &fichEspecies,
     if (!fArboles.is_open())
         throw std::runtime_error("No se puede abrir: " + fichArboles);
 
+    float xMin = 1e9f, yMin = 1e9f, xMax = -1e9f, yMax = -1e9f;
+
     std::getline(fArboles, linea); // cabecera
     while (std::getline(fArboles, linea))
     {
@@ -132,6 +135,14 @@ ControlParques::ControlParques(const std::string &fichEspecies,
         // Cambiar la coma decimal por punto
         for (int i = 6; i < 12; i++)
             std::replace(campos[i].begin(), campos[i].end(), ',', '.');
+
+        double x = campos[6].empty() ? 0.0 : std::stod(campos[6]);
+        double y = campos[7].empty() ? 0.0 : std::stod(campos[7]);
+
+        if (x < xMin) xMin = static_cast<float>(x);
+        if (x > xMax) xMax = static_cast<float>(x);
+        if (y < yMin) yMin = static_cast<float>(y);
+        if (y > yMax) yMax = static_cast<float>(y);
 
         Arbol arbol(
             campos[0],
@@ -163,7 +174,6 @@ ControlParques::ControlParques(const std::string &fichEspecies,
         if (trees.insertar(clave, arbol))
         {
             idsArboles.push_back(campos[0]);//guardar el assetnum
-            listaArboles.push_back(arbol);//copia en la lista para la prueba de rendimiento
             Arbol* arbolHash = trees.buscar(clave);
 
             // Enlace parque -> arbol
@@ -175,7 +185,16 @@ ControlParques::ControlParques(const std::string &fichEspecies,
         }
     }
     fArboles.close();
-
+    //creamos la malla y le metemos arboles
+    grid = MallaRegular<Arbol*>(xMin, yMin, xMax, yMax, 170);
+    for (unsigned int i = 0; i < idsArboles.size(); ++i)
+    {
+        Arbol* arbolHash = trees.buscar(djb2(idsArboles[i].c_str()));
+        if (arbolHash != nullptr)
+        {
+            grid.insertar(arbolHash->getX(), arbolHash->getY(), arbolHash);
+        }
+    }
 
     // 4. Leo las cajas nido y las asocio al arbol mas cercano (< 100)
     std::ifstream fCajas(fichCajas);
@@ -385,14 +404,7 @@ Arbol* ControlParques::buscarArbol(const std::string& assetnum) {
     return trees.buscar(clave);
 }
 
-// Busqueda secuencial en la lista (solo para comparar tiempos con la tabla hash)
-Arbol* ControlParques::buscarArbolLista(const std::string &assetnum) {
-    for (std::list<Arbol>::iterator it = listaArboles.begin(); it != listaArboles.end(); ++it) {
-        if (it->get_assetnum() == assetnum)
-            return &(*it);
-    }
-    return nullptr;
-}
+
 
 std::vector<Arbol*> ControlParques::arbolesCajaDistrito(const std::string& ndistrito) {
     std::vector<Arbol*> resultado;
@@ -465,4 +477,8 @@ CajaNido* ControlParques::buscarCajaNido(unsigned int linea) {
     if (linea < 2 || linea - 2 >= nests.size())
         return nullptr;
     return &nests[linea - 2];
+}
+
+Arbol* ControlParques::buscarArbolCercano(CajaNido& cn, float dist) {
+    return grid.buscarMasCercana(cn.getX(), cn.getY(), dist);
 }

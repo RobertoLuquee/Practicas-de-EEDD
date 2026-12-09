@@ -1,4 +1,4 @@
-#ifndef CONTROLPARQUES_H
+    #ifndef CONTROLPARQUES_H
 #define CONTROLPARQUES_H
 
 #include <string>
@@ -10,6 +10,7 @@
 #include "Parque.h"
 #include "Especie.h"
 #include "CajaNido.h"
+#include "MallaRegular.h"
 #include "ThashArbol.h"
 
 class ControlParques {
@@ -19,7 +20,7 @@ private:
     std::map<std::string,Especie> varieties;
     std::multimap<std::string, Arbol*> treeName;
     std::vector <CajaNido> nests;
-    std::list<Arbol> listaArboles;
+    MallaRegular<Arbol*> grid;
 
     unsigned long djb2(const char* str);
     std::vector<std::string> idsArboles;
@@ -57,9 +58,9 @@ public:
     unsigned tamTabla();
     std::vector<Parque*> parquesConCajaNido();
     void mostrarEstadoTabla();
-    Arbol* buscarArbolLista(const std::string &assetnum);//recorre listaArboles para comparar tiempos
     // Parte de parejas
     void redispersar(unsigned tam);
+    Arbol* buscarArbolCercano(CajaNido& cn, float dist = 10.0f);
 };
 
 #endif

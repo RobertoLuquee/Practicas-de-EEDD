@@ -18,6 +18,7 @@ class MallaRegular {
     Casilla<T> *obtenerCasilla(float x, float y);
     int limitar(int indice); //añado esta funcion para que no se salga del vector
 public:
+    MallaRegular() : xMin(0), yMin(0), xMax(1), yMax(1), tamaCasillaX(1), tamaCasillaY(1), nDiv(1) {}
     MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int aNDiv);
     void insertar(float x, float y, const T &dato);
     T *buscar(float x, float y, const T &dato);

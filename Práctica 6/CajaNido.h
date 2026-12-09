@@ -7,7 +7,7 @@
 #define PRACTICA3_CAJANIDO_H
 
 class Arbol;
-
+class ControlParques;
 class CajaNido {
 
 private:
@@ -16,12 +16,13 @@ private:
     std::string ubicacion;
     UTM coord;
     Arbol* itsTree=nullptr;// del uml que va inicializado a nulo.
+    ControlParques* control = nullptr; //nueva relacion con cntrol de parques
 
 public:
     std::string get_barrio() const;
-
+    void setControl(ControlParques* ctrl) { control = ctrl; }
     Arbol * get_its_tree() const;
-
+    Arbol* buscarArbolCercano(float distancia = 10.0f);
     CajaNido()=default;
     CajaNido(std::string dist, std::string barr, std::string ubic, UTM c);
     void setArbol(Arbol* a);

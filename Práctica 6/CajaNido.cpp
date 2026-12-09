@@ -1,8 +1,8 @@
 //
 // Created by Oier Universidad on 24/11/2026.
 //
-
 #include "CajaNido.h"
+#include "ControlParques.h"
 
 std::string CajaNido::get_barrio() const {
     return barrio;
@@ -15,7 +15,12 @@ CajaNido::CajaNido(std::string dist, std::string barr, std::string ubic, UTM c)
 void CajaNido::setArbol(Arbol* a) {
     itsTree = a;
 }
-
+Arbol* CajaNido::buscarArbolCercano(float distancia) {
+    if (control == nullptr) {
+        return nullptr;
+    }
+    return control->buscarArbolCercano(*this, distancia);
+}
 // Devuelve un puntero al árbol asociado, o nullptr si no tiene ninguno
 Arbol* CajaNido::getArbol() const {
     return itsTree;
