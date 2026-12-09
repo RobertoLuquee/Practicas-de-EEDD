@@ -61,6 +61,7 @@ public:
     // Parte de parejas
     void redispersar(unsigned tam);
     Arbol* buscarArbolCercano(CajaNido& cn, float dist = 10.0f);
+    std::vector<Arbol*> buscarArbolesRadio(Arbol* ab, float r);
 };
 
 #endif

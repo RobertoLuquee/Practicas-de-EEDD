@@ -225,22 +225,12 @@ ControlParques::ControlParques(const std::string &fichEspecies,
         if (punto != std::string::npos)
             distrito = distrito.substr(punto + 1);
 
-        CajaNido caja(distrito, campos[1], campos[2], posCaja);
+        CajaNido caja(distrito, campos[1], campos[2], posCaja, this);
 
-        Arbol* masCercano = nullptr;
-        double minDist2 = 100.0;
-
-        std::multimap<std::string, Arbol*>::iterator it;
-        for (it = treeName.begin(); it != treeName.end(); it++)
-        {
-            double d2 = it->second->getCoord().distancia2(posCaja);
-            if (d2 < minDist2)
-            {
-                minDist2 = d2;
-                masCercano = it->second;
-            }
+        Arbol* masCercano = buscarArbolCercano(caja, 10.0f);
+        if (masCercano != nullptr) {
+            caja.setArbol(masCercano);
         }
-        caja.setArbol(masCercano);
         nests.push_back(caja);
     }
     fCajas.close();
@@ -481,4 +471,12 @@ CajaNido* ControlParques::buscarCajaNido(unsigned int linea) {
 
 Arbol* ControlParques::buscarArbolCercano(CajaNido& cn, float dist) {
     return grid.buscarMasCercana(cn.getX(), cn.getY(), dist);
+}
+
+
+std::vector<Arbol*> ControlParques::buscarArbolesRadio(Arbol* ab, float r) {
+    if (ab == nullptr) {
+        return {};
+    }
+    return grid.buscarRadio(ab->getX(), ab->getY(), r);
 }

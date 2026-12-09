@@ -27,7 +27,7 @@ public:
     CajaNido(std::string dist, std::string barr, std::string ubic, UTM c);
     void setArbol(Arbol* a);
     Arbol* getArbol() const;
-
+    CajaNido(std::string dist, std::string barr, std::string ubic, UTM c, ControlParques* ctrl = nullptr);
     std::string get_distrito() const;
     std::string getUbicacion() const { return ubicacion; }
 

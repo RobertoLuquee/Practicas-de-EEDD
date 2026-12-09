@@ -21,6 +21,10 @@ Arbol* CajaNido::buscarArbolCercano(float distancia) {
     }
     return control->buscarArbolCercano(*this, distancia);
 }
+
+CajaNido::CajaNido(std::string dist, std::string barr, std::string ubic, UTM c, ControlParques* ctrl)
+    : distrito(dist), barrio(barr), ubicacion(ubic), coord(c), itsTree(nullptr), control(ctrl) {}
+
 // Devuelve un puntero al árbol asociado, o nullptr si no tiene ninguno
 Arbol* CajaNido::getArbol() const {
     return itsTree;
