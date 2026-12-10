@@ -24,6 +24,8 @@ private:
 
     unsigned long djb2(const char* str);
     std::vector<std::string> idsArboles;
+    void compararTiemposEnlace(); //tiempo de enlazar cajas con malla vs metodo de la p5
+
 public:
     ControlParques(const std::string &fichEspecies,
                    const std::string &fichParques,
@@ -62,6 +64,18 @@ public:
     void redispersar(unsigned tam);
     Arbol* buscarArbolCercano(CajaNido& cn, float dist = 10.0f);
     std::vector<Arbol*> buscarArbolesRadio(Arbol* ab, float r);
+
+    // Nuevas funciones de la práctica 6
+    bool borrarArbol(const std::string &assetnum);
+    bool insertarArbol(const Arbol &arbol);
+    const std::multimap<std::string, Arbol*>& gettreename() const { return treeName; }
+
+    // Parte de parejas de la práctica 6
+    std::vector<Arbol> crecimientoEspecie(const std::string &nombreParque, const std::string &nbreComun,
+                                          float porcAltura, float porcPerimetro);
+    Arbol* arbolMasAltoParque(const std::string &nombreParque);
+    std::vector<Arbol*> arbolesAlrededor(Arbol* ab, float radio);
+    unsigned int contarEspeciesArboles(const std::vector<Arbol*> &arboles);
 };
 
 #endif

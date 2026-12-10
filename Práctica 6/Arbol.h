@@ -80,6 +80,12 @@ public:
     std::string getnbredistrito() const {
         return distrito;
     }
+    void set_nbre_distrito(const std::string &nbreDistrito) {
+        distrito = nbreDistrito;
+    }
+    float getPerimetro() const { return perimetro; }
+    void setAltura(float nuevaAltura) { altura = nuevaAltura; }
+    void setPerimetro(float nuevoPerimetro) { perimetro = nuevoPerimetro; }
     UTM getCoord() const {
         return coordenadas;
     }
