@@ -74,7 +74,7 @@ ControlParques::ControlParques(const std::string &fichEspecies,
 {
     std::string linea;
 
-    // 1. Leer el fichero de especies y guardarlas en el map varieties
+    // 1. Leo el fichero de especies y guardarlas en el map varieties
     std::ifstream fEspecies(fichEspecies);
     if (!fEspecies.is_open())
         throw std::runtime_error("No se puede abrir: " + fichEspecies);
@@ -257,7 +257,7 @@ ControlParques::ControlParques(const std::string &fichEspecies,
     std::cout << "Cajas nido asociadas a un arbol: " << cajasAsociadas << std::endl;
     std::cout << "Cajas nido sin asociar: " << cajasSinAsociar << std::endl;
 
-    // 5. Comparar el tiempo de enlazar las cajas con la malla y con el método de la P5
+    // 5. Comparamos el tiempo de enlazar las cajas con la malla y con el método de la P5
     compararTiemposEnlace();
 }
 
@@ -642,8 +642,7 @@ bool ControlParques::insertarArbol(const Arbol &arbol) {
     idsArboles.push_back(arbolHash->getAssetnum());
     return true;
 }
-
-// ======================== PARTE DE PAREJAS ========================
+//NUESTRA PARTE POR PAREJAS
 
 /**
  * @brief Aumenta la altura y el perímetro de los árboles de una especie dentro de un parque.
